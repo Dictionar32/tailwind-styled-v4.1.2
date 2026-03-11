@@ -1,0 +1,60 @@
+/* Tailwind CSS v4 — CSS-first configuration */
+@import "tailwindcss";
+
+/* ── Design tokens (Tailwind v4 @theme) ──────────────────────────────────────
+   Defines CSS custom properties automatically.
+   Referensi: https://tailwindcss.com/docs/v4-beta#css-first-configuration  */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+
+  /* Brand */
+  --color-brand:       #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-muted: #1e40af;
+
+  /* Custom spacing */
+  --spacing-section: 4rem;
+  --spacing-page:    6rem;
+
+  /* Custom radius */
+  --radius-card:   1rem;
+  --radius-button: 0.5rem;
+}
+
+/* ── Base styles ──────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  /* Scrollbar (optional) */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-zinc-950; }
+  ::-webkit-scrollbar-thumb { @apply bg-zinc-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-zinc-600; }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-zinc-950;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-blue-600/30 text-zinc-50;
+  }
+}
+
+/* ── Typography prose customization ──────────────────────────────────────── */
+@layer components {
+  .prose-custom {
+    @apply prose prose-zinc dark:prose-invert max-w-none;
+    @apply prose-headings:font-bold prose-headings:tracking-tight;
+    @apply prose-code:text-blue-400 prose-code:bg-zinc-800 prose-code:rounded prose-code:px-1;
+    @apply prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline;
+  }
+}

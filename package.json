@@ -1,0 +1,121 @@
+{
+  "name": "tailwind-styled-v4",
+  "version": "1.0.0",
+  "description": "PRO Engine: styled-components + Tailwind CSS v4, zero-runtime compile, variant system, responsive props, plugin ecosystem",
+  "author": "tailwind-styled-v4",
+  "license": "MIT",
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "styled-components",
+    "css-in-js",
+    "variants",
+    "cva",
+    "stitches",
+    "panda-css",
+    "twin.macro",
+    "react",
+    "next.js",
+    "vite",
+    "zero-runtime",
+    "typescript",
+    "shadcn",
+    "radix",
+    "headless-ui"
+  ],
+  "homepage": "https://github.com/your-org/tailwind-styled-v4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/tailwind-styled-v4.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/tailwind-styled-v4/issues"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler/index.d.ts",
+      "import": "./dist/compiler/index.mjs",
+      "require": "./dist/compiler/index.js"
+    },
+    "./webpack-loader": {
+      "require": "./dist/webpack-loader.js"
+    },
+    "./turbopack-loader": {
+      "require": "./dist/turbopack-loader.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:types": "ts-node -P tsconfig.test.json scripts/build-types.ts",
+    "build:safelist": "ts-node -P tsconfig.test.json scripts/extract-css.ts",
+    "build:all": "npm run build:types && npm run build",
+    "analyze": "npm run build && ts-node -P tsconfig.test.json scripts/analyze-bundle.ts",
+    "dev": "tsup --watch",
+    "prepare": "npm run build",
+    "setup": "ts-node -P tsconfig.test.json src/setup/intellisense.ts",
+    "test": "npm run test:unit && npm run test:snapshot",
+    "test:unit": "ts-node -P tsconfig.test.json tests/unit/propEngine.unit.test.ts && ts-node -P tsconfig.test.json tests/unit/validator.test.ts",
+    "test:snapshot": "ts-node -P tsconfig.test.json tests/integration/snapshot.test.ts",
+    "test:legacy": "ts-node -P tsconfig.test.json tests/variant.test.ts && ts-node -P tsconfig.test.json tests/propEngine.test.ts && ts-node -P tsconfig.test.json tests/responsive.test.ts && ts-node -P tsconfig.test.json tests/zeroRuntime.test.ts",
+    "test:all": "npm run test && npm run test:legacy",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write src tests scripts starters",
+    "format:check": "prettier --check src tests scripts starters",
+    "clean": "rm -rf dist bundle-report.json tailwind.safelist.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "styled-components": ">=6",
+    "tailwind-merge": "^3",
+    "clsx": "^2"
+  },
+  "peerDependenciesMeta": {
+    "clsx": {
+      "optional": true
+    },
+    "tailwind-merge": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/styled-components": "^5",
+    "ts-node": "^10",
+    "tsup": "^8",
+    "typescript": "^5",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "typescript-eslint": "^8",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "eslint-plugin-react": "^7",
+    "eslint-plugin-react-hooks": "^5",
+    "prettier": "^3"
+  },
+  "dependencies": {
+    "@types/node": "^20"
+  }
+}

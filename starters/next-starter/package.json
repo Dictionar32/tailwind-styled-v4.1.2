@@ -1,0 +1,36 @@
+{
+  "name": "next-tw-styled-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Next.js 16 + Tailwind CSS v4 + tailwind-styled-v4 starter template",
+  "scripts": {
+    "dev":            "next dev --turbopack",
+    "build":          "next build",
+    "start":          "next start",
+    "lint":           "next lint",
+    "typecheck":      "tsc --noEmit",
+    "build:safelist": "ts-node -P tsconfig.json scripts/safelist.ts"
+  },
+  "dependencies": {
+    "next":              "^16.0.0",
+    "react":             "^19.0.0",
+    "react-dom":         "^19.0.0",
+    "styled-components": "^6.0.0",
+    "tailwind-merge":    "^3.0.0",
+    "clsx":              "^2.0.0",
+    "tailwind-styled-v4": "^1.0.0",
+    "lucide-react":      "^0.400.0",
+    "@radix-ui/react-slot":   "^1.0.0",
+    "@radix-ui/react-dialog": "^1.0.0",
+    "@radix-ui/react-tooltip":"^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node":    "^20.0.0",
+    "@types/react":   "^19.0.0",
+    "typescript":     "^5.0.0",
+    "tailwindcss":    "^4.0.0",
+    "@tailwindcss/vite":      "^4.0.0",
+    "@tailwindcss/typography": "^0.5.0",
+    "ts-node":        "^10.0.0"
+  }
+}
